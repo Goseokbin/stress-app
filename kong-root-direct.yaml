@@ -1,0 +1,34 @@
+_format_version: "3.0"
+_transform: true
+
+# Kong에서 / 경로로 들어오면 무조건 200 반환 (백엔드 서비스 없이 직접 응답)
+
+services:
+  # 루트 경로용 서비스 (더미 URL, 실제로는 사용되지 않음)
+  - name: root-service
+    url: http://127.0.0.1:1
+    routes:
+      - name: root-route
+        paths:
+          - /
+        strip_path: false
+        plugins:
+          # Pre-function으로 직접 200 응답 반환
+          - name: pre-function
+            config:
+              access:
+                - |
+                  kong.response.exit(200, "OK", {
+                    ["Content-Type"] = "text/plain"
+                  })
+
+  # 기존 stress 서비스
+  - name: stress-service
+    url: http://instana-stress:80
+    routes:
+      - name: stress-route
+        paths:
+          - /stress
+        strip_path: false
+
+

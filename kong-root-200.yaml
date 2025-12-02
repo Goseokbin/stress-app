@@ -1,0 +1,35 @@
+_format_version: "3.0"
+_transform: true
+
+# Kong에서 / 경로로 들어오면 무조건 200 반환하는 설정
+
+services:
+  # 루트 경로용 서비스 (직접 응답)
+  - name: root-ok-service
+    url: http://httpbin.org/status/200
+    routes:
+      - name: root-ok-route
+        paths:
+          - /
+        strip_path: false
+        plugins:
+          - name: response-transformer
+            config:
+              replace:
+                body: "OK"
+              remove:
+                headers: ["content-type"]
+              add:
+                headers:
+                  - "Content-Type: text/plain"
+
+  # 기존 stress 서비스
+  - name: stress-service
+    url: http://instana-stress:80
+    routes:
+      - name: stress-route
+        paths:
+          - /stress
+        strip_path: false
+
+

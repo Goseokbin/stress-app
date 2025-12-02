@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: stress-ingress
+  annotations:
+    konghq.com/plugins: root-response-plugin
+spec:
+  ingressClassName: kong
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Exact
+            backend:
+              service:
+                name: root-service
+                port:
+                  number: 80
+          - path: /stress
+            pathType: Prefix
+            backend:
+              service:
+                name: instana-stress
+                port:
+                  number: 80
+---
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: root-response-plugin
+config:
+  replace:
+    body: "OK"
+plugin: response-transformer
+
+

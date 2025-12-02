@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.skt.stress.StressApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-11-12T06:47:41.424Z" hostname="seokbinui-MacBookAir.local" time="0.358">
+  <properties/>
+  <testcase name="contextLoads()" classname="com.skt.stress.StressApplicationTests" time="0.358"/>
+  <system-out><![CDATA[15:47:40.831 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.skt.stress.StressApplicationTests]: StressApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:47:40.880 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.skt.stress.StressApplication for test class com.skt.stress.StressApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2025-11-12 15:47:41 - Starting StressApplicationTests using Java 21.0.5 with PID 62849 (started by seokbin in /Users/seokbin/Downloads/stress)
+2025-11-12 15:47:41 - No active profile set, falling back to 1 default profile: "default"
+2025-11-12 15:47:41 - Started StressApplicationTests in 0.47 seconds (process running for 0.961)
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/seokbin/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.17.7/fbf3d6d649ed37fc9e9c59480a05be0a26e3c2da/byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

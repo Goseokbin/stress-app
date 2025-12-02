@@ -1,0 +1,30 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: root-service
+    url: http://httpbin.org/status/200
+    routes:
+      - name: root-route
+        paths:
+          - /
+        plugins:
+          - name: response-transformer
+            config:
+              replace:
+                body: "OK"
+              remove:
+                headers: []
+
+  - name: stress-service
+    url: http://instana-stress:80
+    connect_timeout: 10000      # 연결 타임아웃 10초
+    write_timeout: 60000        # 쓰기 타임아웃 60초
+    read_timeout: 60000         # 읽기 타임아웃 60초
+    retries: 3                  # 재시도 횟수
+    routes:
+      - name: stress-route
+        paths:
+          - /stress
+
+
